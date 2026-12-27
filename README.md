@@ -26,3 +26,18 @@ cp -r mint-monitor@avv ~/.local/share/cinnamon/applets/
 ```sh
 node --test tests/metrics.test.js
 ```
+
+## Сборка для Cinnamon Spices
+
+```sh
+python3 tools/package-spice.py /tmp/mint-monitor-spices
+```
+
+Скрипт собирает папку `mint-monitor@avv` для PR в Cinnamon Spices. Перед отправкой обновите снимок `spices/screenshot.png`, если интерфейс изменился. Cinnamon Spices устанавливает русский перевод вместе с апплетом. При ручной установке соберите перевод из корня проекта.
+
+```sh
+mkdir -p ~/.local/share/locale/ru/LC_MESSAGES
+msgfmt --check mint-monitor@avv/po/ru.po -o ~/.local/share/locale/ru/LC_MESSAGES/mint-monitor@avv.mo
+```
+
+Код распространяется под лицензией [0BSD](LICENSE).

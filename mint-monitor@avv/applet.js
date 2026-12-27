@@ -5,32 +5,38 @@ const Settings = imports.ui.settings;
 const { Cinnamon, Clutter, Gio, GLib, Meta, Pango, St } = imports.gi;
 const ByteArray = imports.byteArray;
 const Cairo = imports.cairo;
+const Gettext = imports.gettext;
 const Extension = imports.ui.extension;
 const PopupMenu = imports.ui.popupMenu;
 const Main = imports.ui.main;
 const Tooltips = imports.ui.tooltips;
-const local = Extension.getCurrentExtension().imports;
-const Metrics = local.metrics;
-const Temperature = local.temperature;
+const extension = Extension.getCurrentExtension();
+const Metrics = extension.imports.metrics;
+const Temperature = extension.imports.temperature;
+Gettext.bindtextdomain(extension.meta.uuid, GLib.build_filenamev([GLib.get_home_dir(), '.local', 'share', 'locale']));
+
+function _(text) {
+    return Gettext.dgettext(extension.meta.uuid, text);
+}
 
 const METRICS = [
-    { id: 'cpu', label: 'CPU', title: 'Процессор', color: '#65E3B2', maximum: 100 },
-    { id: 'ram', label: 'RAM', title: 'Память', color: '#BA9DFB', maximum: 100 },
+    { id: 'cpu', label: 'CPU', title: _('Processor'), color: '#65E3B2', maximum: 100 },
+    { id: 'ram', label: 'RAM', title: _('Memory'), color: '#BA9DFB', maximum: 100 },
     {
         id: 'net', label: 'NET', title: 'NET', color: '#71C7FF', secondaryColor: '#FF806B',
         directions: [
-            { key: 'net-rx', symbol: '↓', name: 'Download' },
-            { key: 'net-tx', symbol: '↑', name: 'Upload' },
+            { key: 'net-rx', symbol: '↓', name: _('Download') },
+            { key: 'net-tx', symbol: '↑', name: _('Upload') },
         ],
     },
     {
         id: 'disk', label: 'HDD', title: 'HDD', color: '#FFC072', secondaryColor: '#54E6BA',
         directions: [
-            { key: 'disk-read', symbol: 'R', name: 'Чтение' },
-            { key: 'disk-write', symbol: 'W', name: 'Запись' },
+            { key: 'disk-read', symbol: 'R', name: _('Read') },
+            { key: 'disk-write', symbol: 'W', name: _('Write') },
         ],
     },
-    { id: 'temp', label: 'TMP', title: 'Температура CPU', color: '#FF9C93', maximum: 110 },
+    { id: 'temp', label: 'TMP', title: _('CPU temperature'), color: '#FF9C93', maximum: 110 },
 ];
 const PROC_FILES = [
     ['cpu', '/proc/stat'],
@@ -61,11 +67,11 @@ const FONT_DEFAULTS = {
     'font-preview-scale': 10,
 };
 const APP_RANKINGS = {
-    cpu: 'Топ приложений · CPU',
-    ram: 'Топ приложений · RAM (RSS)',
-    net: 'Топ приложений · TCP',
-    disk: 'Топ приложений · дисковый I/O',
-    temp: 'Топ приложений · нагрузка CPU',
+    cpu: _('Top applications by CPU usage'),
+    ram: _('Top applications by RAM usage (RSS)'),
+    net: _('Top applications by TCP traffic'),
+    disk: _('Top applications by disk I/O'),
+    temp: _('Top applications by CPU usage'),
 };
 
 function readFile(file, cancellable) {
@@ -96,32 +102,35 @@ function deviceExists(path, cancellable) {
     });
 }
 
+const DECIMAL_FORMATS = [0, 1, 2].map(maximumFractionDigits =>
+    new Intl.NumberFormat(undefined, { maximumFractionDigits, useGrouping: false }));
+
 function decimal(number, digits = 1) {
-    return number.toFixed(digits).replace(/\.0$/, '').replace('.', ',');
+    return DECIMAL_FORMATS[digits].format(number);
 }
 
 function shortSpeed(bytes) {
     if (bytes >= 1000 ** 3)
-        return decimal(bytes / 1000 ** 3, 0) + 'Г';
+        return decimal(bytes / 1000 ** 3, 0) + _('G');
     if (bytes >= 1000 ** 2)
-        return decimal(bytes / 1000 ** 2, 0) + 'М';
+        return decimal(bytes / 1000 ** 2, 0) + _('M');
     if (bytes >= 1000)
-        return decimal(bytes / 1000, 0) + 'К';
+        return decimal(bytes / 1000, 0) + _('K');
     return String(Math.round(bytes));
 }
 
 function speed(bytes) {
     if (bytes >= 1000 ** 3)
-        return decimal(bytes / 1000 ** 3) + ' ГБ/с';
+        return decimal(bytes / 1000 ** 3) + _(' GB/s');
     if (bytes >= 1000 ** 2)
-        return decimal(bytes / 1000 ** 2) + ' МБ/с';
+        return decimal(bytes / 1000 ** 2) + _(' MB/s');
     if (bytes >= 1000)
-        return decimal(bytes / 1000) + ' КБ/с';
-    return Math.round(bytes) + ' Б/с';
+        return decimal(bytes / 1000) + _(' kB/s');
+    return Math.round(bytes) + _(' B/s');
 }
 
 function memory(bytes) {
-    return decimal(bytes / 1024 ** 3) + ' ГБ';
+    return decimal(bytes / 1024 ** 3) + _(' GB');
 }
 
 function formatValue(metric, value, compact = false) {
@@ -303,7 +312,7 @@ class MintMonitor extends Applet.Applet {
             'gnome-system-monitor.desktop', 'mate-system-monitor.desktop', 'xfce4-taskmanager.desktop'];
         const app = desktopIds.map(id => apps.lookup_app(id)).find(Boolean);
         if (!app) {
-            Main.notify('Mint Monitor', 'Графический системный монитор не найден.');
+            Main.notify('Mint Monitor', _('No graphical system monitor found.'));
             return;
         }
 
@@ -315,11 +324,11 @@ class MintMonitor extends Applet.Applet {
     }
 
     setupContextMenu(uuid) {
-        const monitor = new PopupMenu.PopupMenuItem('Открыть системный монитор');
+        const monitor = new PopupMenu.PopupMenuItem(_('Open System Monitor'));
         monitor.connect('activate', () => this.openSystemMonitor());
         this._applet_context_menu.addMenuItem(monitor);
 
-        const restart = new PopupMenu.PopupMenuItem('Перезапустить Mint Monitor');
+        const restart = new PopupMenu.PopupMenuItem(_('Restart Mint Monitor'));
         restart.connect('activate', () => {
             GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
                 Extension.reloadExtension(uuid, Extension.Type.APPLET);
@@ -575,7 +584,7 @@ class MintMonitor extends Applet.Applet {
         const revision = this.samplingRevision;
         try {
             if (active.has('temp') && this.temperatureSensors === null)
-                this.temperatureSensors = Temperature.findSensors();
+                this.temperatureSensors = await Temperature.findSensors(readFile, this.cancellable);
             const sensors = active.has('temp') ? this.temperatureSensors : [];
             const [cpuText, memText, netText, diskText, ...temperatures] = await Promise.all([
                 ...PROC_FILES.map(([id, file]) => active.has(id) ? readFile(file, this.cancellable) : null),
@@ -752,7 +761,7 @@ class MintMonitor extends Applet.Applet {
         this.previewPinned = pinned;
         this.pinButton.checked = pinned;
         this.pinButton.get_child().icon_name = pinned ? 'xapp-unpin-symbolic' : 'xapp-pin-symbolic';
-        const text = pinned ? 'Открепить окно' : 'Закрепить окно';
+        const text = pinned ? _('Unpin preview') : _('Pin preview');
         this.pinButton.accessible_name = text;
         this.pinTooltip.set_text(text);
         if (this.previewChrome)
@@ -851,7 +860,7 @@ class MintMonitor extends Applet.Applet {
         const { button, metric } = this.cards.get(id);
         this.detailTitle.x_expand = Boolean(metric.directions);
         this.detailChart.accessible_name = id === 'cpu' ?
-            'Загрузка логических процессоров и общая загрузка, от 0 до 100 процентов' : metric.title;
+            _('Logical processor and total CPU usage, from 0 to 100 percent') : metric.title;
         this.menu.shiftToPosition(button.x + button.width / 2);
         this.renderDetails();
         if (automatic) {
@@ -989,7 +998,7 @@ class MintMonitor extends Applet.Applet {
         this.pinButton = previewButton('xapp-pin-symbolic');
         this.pinTooltip = new Tooltips.Tooltip(this.pinButton);
         this.closeButton = previewButton('window-close-symbolic');
-        this.closeButton.accessible_name = 'Закрыть окно';
+        this.closeButton.accessible_name = _('Close preview');
         this.closeTooltip = new Tooltips.Tooltip(this.closeButton, this.closeButton.accessible_name);
         this.closeButton.connect('clicked', () => {
             this.cancelPendingClick();
@@ -1030,7 +1039,7 @@ class MintMonitor extends Applet.Applet {
                 continue;
             }
             if (id === 'ram')
-                item.value.text = app.value < 1024 ** 3 ? decimal(app.value / 1024 ** 2, 0) + ' МБ' : memory(app.value);
+                item.value.text = app.value < 1024 ** 3 ? decimal(app.value / 1024 ** 2, 0) + _(' MB') : memory(app.value);
             else if (id === 'cpu' || id === 'temp')
                 item.value.text = decimal(app.value, 2) + '%';
             else
@@ -1048,7 +1057,7 @@ class MintMonitor extends Applet.Applet {
         if (this.topWorker?.key === key)
             return;
         this.stopTopApps();
-        this.showTopApps(id, [], 'Измеряем активность…');
+        this.showTopApps(id, [], _('Measuring activity…'));
 
         try {
             const mode = id === 'temp' ? 'cpu' : id;
@@ -1068,7 +1077,7 @@ class MintMonitor extends Applet.Applet {
             this.readTopApps(this.topWorker);
         } catch (error) {
             global.logError(error);
-            this.showTopApps(id, [], 'Данные приложений недоступны');
+            this.showTopApps(id, [], _('Application data is unavailable'));
         }
     }
 
@@ -1079,16 +1088,16 @@ class MintMonitor extends Applet.Applet {
                 if (this.topWorker !== worker)
                     return;
                 if (line === null) {
-                    this.showTopApps(worker.id, [], 'Данные приложений недоступны');
+                    this.showTopApps(worker.id, [], _('Application data is unavailable'));
                     return;
                 }
                 const { apps, unavailable } = JSON.parse(line);
-                this.showTopApps(worker.id, apps, unavailable ? 'Данные приложений недоступны' : 'Нет измеренной активности');
+                this.showTopApps(worker.id, apps, unavailable ? _('Application data is unavailable') : _('No measured activity'));
                 this.readTopApps(worker);
             } catch (error) {
                 if (this.topWorker === worker) {
                     global.logError(error);
-                    this.showTopApps(worker.id, [], 'Данные приложений недоступны');
+                    this.showTopApps(worker.id, [], _('Application data is unavailable'));
                     this.stopTopApps();
                 }
             }
@@ -1196,7 +1205,7 @@ class MintMonitor extends Applet.Applet {
         return channels.map(index => {
             const { symbol, name } = metric.directions[index];
             const reading = current?.[index];
-            const lineStyle = showLineStyle && index === 1 ? ' (пунктир)' : '';
+            const lineStyle = showLineStyle && index === 1 ? ' ' + _('(dashed)') : '';
             return symbol + ' ' + name + lineStyle + ' · ' + (reading == null ? '—' : speed(reading));
         });
     }
@@ -1214,18 +1223,19 @@ class MintMonitor extends Applet.Applet {
         if (metric.id === 'ram' && this.snapshot.ram) {
             const { used, total, swapUsed, swapTotal } = this.snapshot.ram;
             summaryLines = [
-                'RAM  ' + memory(used) + ' из ' + memory(total),
-                'SWAP  ' + (swapTotal ? memory(swapUsed) + ' из ' + memory(swapTotal) : 'отключён'),
+                _('RAM  %s of %s').format(memory(used), memory(total)),
+                swapTotal ? _('SWAP  %s of %s').format(memory(swapUsed), memory(swapTotal)) :
+                    _('SWAP  disabled'),
             ];
         } else if (metric.id === 'temp') {
-            summaryLines = [colorMarkup(this.snapshot.temperature?.label ?? 'Датчик процессора недоступен')];
+            summaryLines = [colorMarkup(this.snapshot.temperature?.label ?? _('CPU temperature sensor is unavailable'))];
         } else if (metric.directions) {
             const devices = [...(this.snapshot[metric.id]?.keys() ?? [])].join(', ');
             const readings = this.directionReadings(card, true).map((text, index) =>
                 colorMarkup(text, this.statusColor(metric, current?.[channels[index]])));
             summaryLines = [...readings, colorMarkup(devices || ' ')];
         } else if (metric.id !== 'cpu') {
-            summaryLines = ['Ожидание данных', ' '];
+            summaryLines = [_('Waiting for data'), ' '];
         }
         this.detailSummary.set_height(summaryLines.length * this.detailSummaryLineHeight);
         this.detailSummary.visible = summaryLines.length > 0;

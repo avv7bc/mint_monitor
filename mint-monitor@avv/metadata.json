@@ -1,8 +1,8 @@
 {
   "uuid": "mint-monitor@avv",
   "name": "Mint Monitor",
-  "description": "Графики загрузки процессора, памяти, сети и диска на панели Cinnamon",
-  "version": "1.9.14",
-  "icon": "utilities-system-monitor",
+  "description": "Panel graphs for CPU, memory, network, disk activity and CPU temperature",
+  "version": "1.10.0",
+  "cinnamon-version": ["6.8"],
   "max-instances": 1
 }
