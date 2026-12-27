@@ -13,7 +13,9 @@ const Tooltips = imports.ui.tooltips;
 const extension = Extension.getCurrentExtension();
 const Metrics = extension.imports.metrics;
 const Temperature = extension.imports.temperature;
-Gettext.bindtextdomain(extension.meta.uuid, GLib.build_filenamev([GLib.get_home_dir(), '.local', 'share', 'locale']));
+// Use a separate gettext lookup from Cinnamon's cached applet metadata lookup.
+const LOCALE_DIR = GLib.build_filenamev([GLib.get_home_dir(), '.local', 'share', 'locale']) + '/';
+Gettext.bindtextdomain(extension.meta.uuid, LOCALE_DIR);
 
 function _(text) {
     return Gettext.dgettext(extension.meta.uuid, text);
@@ -372,6 +374,7 @@ class MintMonitor extends Applet.Applet {
     }
 
     on_applet_added_to_panel() {
+        Gettext.bindtextdomain(extension.meta.uuid, LOCALE_DIR);
         this.attached = true;
         this.on_panel_height_changed();
         this.updateTimer();

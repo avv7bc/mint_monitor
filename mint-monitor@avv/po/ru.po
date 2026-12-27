@@ -14,152 +14,152 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
 #. settings-schema.json->cpu->description
-#: applet.js:23
+#: applet.js:25
 msgid "Processor"
 msgstr "Процессор"
 
 #. settings-schema.json->ram->description
-#: applet.js:24
+#: applet.js:26
 msgid "Memory"
 msgstr "Память"
 
-#: applet.js:28
+#: applet.js:30
 msgid "Download"
 msgstr "Скачивание"
 
-#: applet.js:29
+#: applet.js:31
 msgid "Upload"
 msgstr "Отправка"
 
-#: applet.js:35
+#: applet.js:37
 msgid "Read"
 msgstr "Чтение"
 
-#: applet.js:36
+#: applet.js:38
 msgid "Write"
 msgstr "Запись"
 
 #. settings-schema.json->temp->description
-#: applet.js:39
+#: applet.js:41
 msgid "CPU temperature"
 msgstr "Температура процессора"
 
-#: applet.js:70 applet.js:74
+#: applet.js:72 applet.js:76
 msgid "Top applications by CPU usage"
 msgstr "Топ приложений · CPU"
 
-#: applet.js:71
+#: applet.js:73
 msgid "Top applications by RAM usage (RSS)"
 msgstr "Топ приложений · RAM (RSS)"
 
-#: applet.js:72
+#: applet.js:74
 msgid "Top applications by TCP traffic"
 msgstr "Топ приложений · TCP"
 
-#: applet.js:73
+#: applet.js:75
 msgid "Top applications by disk I/O"
 msgstr "Топ приложений · дисковый I/O"
 
-#: applet.js:114
+#: applet.js:116
 msgid "G"
 msgstr "Г"
 
-#: applet.js:116
+#: applet.js:118
 msgid "M"
 msgstr "М"
 
-#: applet.js:118
+#: applet.js:120
 msgid "K"
 msgstr "К"
 
-#: applet.js:124
+#: applet.js:126
 msgid " GB/s"
 msgstr " ГБ/с"
 
-#: applet.js:126
+#: applet.js:128
 msgid " MB/s"
 msgstr " МБ/с"
 
-#: applet.js:128
+#: applet.js:130
 msgid " kB/s"
 msgstr " КБ/с"
 
-#: applet.js:129
+#: applet.js:131
 msgid " B/s"
 msgstr " Б/с"
 
-#: applet.js:133
+#: applet.js:135
 msgid " GB"
 msgstr " ГБ"
 
-#: applet.js:315
+#: applet.js:317
 msgid "No graphical system monitor found."
 msgstr "Графический системный монитор не найден."
 
-#: applet.js:327
+#: applet.js:329
 msgid "Open System Monitor"
 msgstr "Открыть системный монитор"
 
-#: applet.js:331
+#: applet.js:333
 msgid "Restart Mint Monitor"
 msgstr "Перезапустить Mint Monitor"
 
-#: applet.js:764
+#: applet.js:767
 msgid "Unpin preview"
 msgstr "Открепить окно"
 
-#: applet.js:764
+#: applet.js:767
 msgid "Pin preview"
 msgstr "Закрепить окно"
 
-#: applet.js:863
+#: applet.js:866
 msgid "Logical processor and total CPU usage, from 0 to 100 percent"
 msgstr ""
 "Загрузка логических процессоров и общая загрузка, от 0 до 100 процентов"
 
-#: applet.js:1001
+#: applet.js:1004
 msgid "Close preview"
 msgstr "Закрыть окно"
 
-#: applet.js:1042
+#: applet.js:1045
 msgid " MB"
 msgstr " МБ"
 
-#: applet.js:1060
+#: applet.js:1063
 msgid "Measuring activity…"
 msgstr "Измеряем активность…"
 
-#: applet.js:1080 applet.js:1091 applet.js:1095 applet.js:1100
+#: applet.js:1083 applet.js:1094 applet.js:1098 applet.js:1103
 msgid "Application data is unavailable"
 msgstr "Данные приложений недоступны"
 
-#: applet.js:1095
+#: applet.js:1098
 msgid "No measured activity"
 msgstr "Нет измеренной активности"
 
-#: applet.js:1208
+#: applet.js:1211
 msgid "(dashed)"
 msgstr "(пунктир)"
 
-#: applet.js:1226
+#: applet.js:1229
 #, javascript-format
 msgid "RAM  %s of %s"
 msgstr "RAM  %s из %s"
 
-#: applet.js:1227
+#: applet.js:1230
 #, javascript-format
 msgid "SWAP  %s of %s"
 msgstr "SWAP  %s из %s"
 
-#: applet.js:1228
+#: applet.js:1231
 msgid "SWAP  disabled"
 msgstr "SWAP  отключён"
 
-#: applet.js:1231
+#: applet.js:1234
 msgid "CPU temperature sensor is unavailable"
 msgstr "Датчик процессора недоступен"
 
-#: applet.js:1238
+#: applet.js:1241
 msgid "Waiting for data"
 msgstr "Ожидание данных"
 

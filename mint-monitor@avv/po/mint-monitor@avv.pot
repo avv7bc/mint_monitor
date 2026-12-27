@@ -14,151 +14,151 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. settings-schema.json->cpu->description
-#: applet.js:23
+#: applet.js:25
 msgid "Processor"
 msgstr ""
 
 #. settings-schema.json->ram->description
-#: applet.js:24
+#: applet.js:26
 msgid "Memory"
 msgstr ""
 
-#: applet.js:28
+#: applet.js:30
 msgid "Download"
 msgstr ""
 
-#: applet.js:29
+#: applet.js:31
 msgid "Upload"
 msgstr ""
 
-#: applet.js:35
+#: applet.js:37
 msgid "Read"
 msgstr ""
 
-#: applet.js:36
+#: applet.js:38
 msgid "Write"
 msgstr ""
 
 #. settings-schema.json->temp->description
-#: applet.js:39
+#: applet.js:41
 msgid "CPU temperature"
 msgstr ""
 
-#: applet.js:70 applet.js:74
+#: applet.js:72 applet.js:76
 msgid "Top applications by CPU usage"
 msgstr ""
 
-#: applet.js:71
+#: applet.js:73
 msgid "Top applications by RAM usage (RSS)"
 msgstr ""
 
-#: applet.js:72
+#: applet.js:74
 msgid "Top applications by TCP traffic"
 msgstr ""
 
-#: applet.js:73
+#: applet.js:75
 msgid "Top applications by disk I/O"
 msgstr ""
 
-#: applet.js:114
+#: applet.js:116
 msgid "G"
 msgstr ""
 
-#: applet.js:116
+#: applet.js:118
 msgid "M"
 msgstr ""
 
-#: applet.js:118
+#: applet.js:120
 msgid "K"
 msgstr ""
 
-#: applet.js:124
+#: applet.js:126
 msgid " GB/s"
 msgstr ""
 
-#: applet.js:126
+#: applet.js:128
 msgid " MB/s"
 msgstr ""
 
-#: applet.js:128
+#: applet.js:130
 msgid " kB/s"
 msgstr ""
 
-#: applet.js:129
+#: applet.js:131
 msgid " B/s"
 msgstr ""
 
-#: applet.js:133
+#: applet.js:135
 msgid " GB"
 msgstr ""
 
-#: applet.js:315
+#: applet.js:317
 msgid "No graphical system monitor found."
 msgstr ""
 
-#: applet.js:327
+#: applet.js:329
 msgid "Open System Monitor"
 msgstr ""
 
-#: applet.js:331
+#: applet.js:333
 msgid "Restart Mint Monitor"
 msgstr ""
 
-#: applet.js:764
+#: applet.js:767
 msgid "Unpin preview"
 msgstr ""
 
-#: applet.js:764
+#: applet.js:767
 msgid "Pin preview"
 msgstr ""
 
-#: applet.js:863
+#: applet.js:866
 msgid "Logical processor and total CPU usage, from 0 to 100 percent"
 msgstr ""
 
-#: applet.js:1001
+#: applet.js:1004
 msgid "Close preview"
 msgstr ""
 
-#: applet.js:1042
+#: applet.js:1045
 msgid " MB"
 msgstr ""
 
-#: applet.js:1060
+#: applet.js:1063
 msgid "Measuring activity…"
 msgstr ""
 
-#: applet.js:1080 applet.js:1091 applet.js:1095 applet.js:1100
+#: applet.js:1083 applet.js:1094 applet.js:1098 applet.js:1103
 msgid "Application data is unavailable"
 msgstr ""
 
-#: applet.js:1095
+#: applet.js:1098
 msgid "No measured activity"
 msgstr ""
 
-#: applet.js:1208
+#: applet.js:1211
 msgid "(dashed)"
 msgstr ""
 
-#: applet.js:1226
+#: applet.js:1229
 #, javascript-format
 msgid "RAM  %s of %s"
 msgstr ""
 
-#: applet.js:1227
+#: applet.js:1230
 #, javascript-format
 msgid "SWAP  %s of %s"
 msgstr ""
 
-#: applet.js:1228
+#: applet.js:1231
 msgid "SWAP  disabled"
 msgstr ""
 
-#: applet.js:1231
+#: applet.js:1234
 msgid "CPU temperature sensor is unavailable"
 msgstr ""
 
-#: applet.js:1238
+#: applet.js:1241
 msgid "Waiting for data"
 msgstr ""
 
