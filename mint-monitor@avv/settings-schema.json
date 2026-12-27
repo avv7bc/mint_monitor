@@ -1,0 +1,127 @@
+{
+  "preview-position": { "type": "generic", "default": [] },
+  "display": { "type": "header", "description": "Графики на панели" },
+  "cpu": { "type": "switch", "default": true, "description": "Процессор" },
+  "ram": { "type": "switch", "default": true, "description": "Память" },
+  "net": { "type": "switch", "default": true, "description": "NET (оба графика)" },
+  "net-rx": { "type": "switch", "default": true, "description": "NET ↓ Download", "dependency": "net" },
+  "net-tx": { "type": "switch", "default": true, "description": "NET ↑ Upload", "dependency": "net" },
+  "disk": { "type": "switch", "default": true, "description": "HDD (оба графика)" },
+  "disk-read": { "type": "switch", "default": true, "description": "HDD R — чтение", "dependency": "disk" },
+  "disk-write": { "type": "switch", "default": true, "description": "HDD W — запись", "dependency": "disk" },
+  "temp": { "type": "switch", "default": true, "description": "Температура процессора" },
+  "metric-width": {
+    "type": "spinbutton", "default": 48, "min": 42, "max": 150, "step": 2, "units": "пкс",
+    "description": "Ширина одного графика"
+  },
+  "chart-height": {
+    "type": "spinbutton", "default": 23, "min": 6, "max": 80, "step": 1, "units": "пкс",
+    "description": "Высота графиков",
+    "tooltip": "Фактическая высота ограничена высотой панели."
+  },
+  "fill": { "type": "switch", "default": true, "description": "Мягкая заливка под линией" },
+  "cpu-color": { "type": "colorchooser", "default": "#65E3B2", "description": "Цвет процессора" },
+  "ram-color": { "type": "colorchooser", "default": "#BA9DFB", "description": "Цвет памяти" },
+  "net-color": { "type": "colorchooser", "default": "#71C7FF", "description": "Цвет NET ↓ Download" },
+  "net-tx-color": { "type": "colorchooser", "default": "#FF806B", "description": "Цвет NET ↑ Upload" },
+  "disk-color": { "type": "colorchooser", "default": "#FFC072", "description": "Цвет HDD R — чтение" },
+  "disk-write-color": { "type": "colorchooser", "default": "#54E6BA", "description": "Цвет HDD W — запись" },
+  "temp-color": { "type": "colorchooser", "default": "#FF9C93", "description": "Цвет температуры" },
+  "fonts": { "type": "header", "description": "Размер шрифтов" },
+  "font-panel-caption": {
+    "type": "spinbutton", "default": 9, "min": 7, "max": 16, "step": 1, "units": "пкс",
+    "description": "Подписи на панели"
+  },
+  "font-panel-value": {
+    "type": "spinbutton", "default": 9, "min": 7, "max": 16, "step": 1, "units": "пкс",
+    "description": "Значения на панели"
+  },
+  "font-preview-title": {
+    "type": "spinbutton", "default": 15, "min": 7, "max": 24, "step": 1, "units": "пкс",
+    "description": "Заголовок и значение графика"
+  },
+  "font-preview-apps": {
+    "type": "spinbutton", "default": 12, "min": 7, "max": 24, "step": 1, "units": "пкс",
+    "description": "Рейтинг приложений"
+  },
+  "font-preview-summary": {
+    "type": "spinbutton", "default": 11, "min": 7, "max": 24, "step": 1, "units": "пкс",
+    "description": "Пояснения под графиком"
+  },
+  "font-preview-scale": {
+    "type": "spinbutton", "default": 10, "min": 7, "max": 24, "step": 1, "units": "пкс",
+    "description": "Шкала и подсказки рейтинга"
+  },
+  "activity": { "type": "header", "description": "Цвет по уровню" },
+  "activity-colors": {
+    "type": "switch", "default": true, "description": "Зелёный → жёлтый → красный",
+    "tooltip": "У NET и HDD уровень отображается в заголовке и метках направлений. Метка W на панели использует цвет темы. Цвета линий задаются отдельно."
+  },
+  "cpu-red": {
+    "type": "spinbutton", "default": 90, "min": 50, "max": 100, "step": 1, "units": "%",
+    "description": "Красный цвет CPU от", "dependency": "activity-colors"
+  },
+  "ram-red": {
+    "type": "spinbutton", "default": 92, "min": 50, "max": 100, "step": 1, "units": "%",
+    "description": "Красный цвет RAM от", "dependency": "activity-colors"
+  },
+  "temp-red": {
+    "type": "spinbutton", "default": 90, "min": 50, "max": 120, "step": 1, "units": "°C",
+    "description": "Красный цвет TMP от", "dependency": "activity-colors"
+  },
+  "net-red": {
+    "type": "spinbutton", "default": 100, "min": 1, "max": 10000, "step": 1, "units": "МБ/с",
+    "description": "Красный цвет NET от", "dependency": "activity-colors"
+  },
+  "disk-red": {
+    "type": "spinbutton", "default": 250, "min": 1, "max": 20000, "step": 1, "units": "МБ/с",
+    "description": "Красный цвет HDD от", "dependency": "activity-colors"
+  },
+  "automatic-preview": { "type": "header", "description": "Автооткрытие предпросмотра" },
+  "auto-preview": {
+    "type": "switch", "default": false, "description": "Открывать топ приложений при высокой нагрузке",
+    "tooltip": "Окно открывается после 3 секунд выше порога без перехвата ввода. Закрывается после 5 секунд на пороге или ниже."
+  },
+  "cpu-alert": {
+    "type": "spinbutton", "default": 90, "min": 0, "max": 100, "step": 1, "units": "%",
+    "description": "Порог CPU для автооткрытия", "dependency": "auto-preview",
+    "tooltip": "0 отключает автооткрытие для CPU."
+  },
+  "ram-alert": {
+    "type": "spinbutton", "default": 92, "min": 0, "max": 100, "step": 1, "units": "%",
+    "description": "Порог RAM для автооткрытия", "dependency": "auto-preview",
+    "tooltip": "0 отключает автооткрытие для RAM."
+  },
+  "net-alert": {
+    "type": "spinbutton", "default": 100, "min": 0, "max": 10000, "step": 1, "units": "МБ/с",
+    "description": "Порог NET для автооткрытия", "dependency": "auto-preview",
+    "tooltip": "0 отключает автооткрытие для NET."
+  },
+  "disk-alert": {
+    "type": "spinbutton", "default": 250, "min": 0, "max": 20000, "step": 1, "units": "МБ/с",
+    "description": "Порог HDD для автооткрытия", "dependency": "auto-preview",
+    "tooltip": "0 отключает автооткрытие для HDD."
+  },
+  "temp-alert": {
+    "type": "spinbutton", "default": 90, "min": 0, "max": 120, "step": 1, "units": "°C",
+    "description": "Порог TMP для автооткрытия", "dependency": "auto-preview",
+    "tooltip": "0 отключает автооткрытие для TMP."
+  },
+  "sampling": { "type": "header", "description": "История и источники" },
+  "interval": {
+    "type": "spinbutton", "default": 1, "min": 0.5, "max": 5, "step": 0.5, "units": "с",
+    "description": "Интервал обновления"
+  },
+  "history": {
+    "type": "spinbutton", "default": 60, "min": 30, "max": 300, "step": 15, "units": "с",
+    "description": "Глубина истории"
+  },
+  "interfaces": {
+    "type": "entry", "default": "", "description": "Сетевые интерфейсы через запятую",
+    "tooltip": "Пусто — все физические интерфейсы. Виртуальный интерфейс можно указать по имени."
+  },
+  "disks": {
+    "type": "entry", "default": "", "description": "Имена дисков через запятую",
+    "tooltip": "Пусто — все физические диски. Для ручного выбора указывайте имена устройств без /dev/."
+  }
+}
