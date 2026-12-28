@@ -167,11 +167,11 @@ function updateMarkup(actor, markup) {
     }
 }
 
-function chartFrame(chart, grid = null) {
+function chartFrame(chart, grid) {
     const frame = new St.Widget({
         layout_manager: new Clutter.BinLayout(), x_expand: true, clip_to_allocation: true,
     });
-    for (const layer of grid ? [grid, chart] : [chart]) {
+    for (const layer of [grid, chart]) {
         layer.x_expand = true;
         layer.y_expand = true;
         frame.add_child(layer);
@@ -361,8 +361,10 @@ class MintMonitor extends Applet.Applet {
         header.add_child(caption);
         header.add_child(value);
         const chart = new St.DrawingArea();
+        const grid = new St.DrawingArea();
+        grid.connect('repaint', area => this.paintGrid(area, false));
         stack.add_child(header);
-        stack.add_child(chartFrame(chart));
+        stack.add_child(chartFrame(chart, grid));
         button.set_child(stack);
         this.actor.add_child(button);
 
@@ -1251,20 +1253,38 @@ class MintMonitor extends Applet.Applet {
         this.redrawChart(this.detailChart, card, true);
     }
 
-    paintGrid(area) {
+    paintGrid(area, expanded = true) {
         const [width, height] = area.get_surface_size();
-        const pad = this.gridPadding;
-        if (pad === undefined || width <= 0 || height <= 0)
+        const scale = global.ui_scale;
+        const pad = expanded ? this.gridPadding : scale;
+        if (pad === undefined || width <= 0 || height <= 2 * pad)
             return;
         const context = area.get_context();
         try {
             const { red, green, blue } = area.get_theme_node().get_foreground_color();
-            context.setSourceRGBA(red / 255, green / 255, blue / 255, 0.13);
-            context.setLineWidth(global.ui_scale);
-            for (let quarter = 0; quarter <= 4; quarter++) {
-                const y = pad + (height - 2 * pad) * quarter / 4;
+            const gray = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255;
+            const lineWidth = expanded ? scale : Math.max(1, Math.round(scale / 2));
+            const snap = position => Math.floor(position) + (lineWidth % 2) / 2;
+            const divisions = expanded || height >= 12 * scale ? 4 : 2;
+            const margin = expanded ? 0 : 1;
+            if (expanded)
+                context.setSourceRGBA(red / 255, green / 255, blue / 255, 0.13);
+            else
+                context.setSourceRGBA(gray, gray, gray, 0.17);
+            context.setLineWidth(lineWidth);
+            for (let line = margin; line <= divisions - margin; line++) {
+                let y = pad + (height - 2 * pad) * line / divisions;
+                if (!expanded)
+                    y = snap(y);
                 context.moveTo(0, y);
                 context.lineTo(width, y);
+            }
+            if (!expanded) {
+                for (let line = 1; line < 4; line++) {
+                    const x = snap(width * line / 4);
+                    context.moveTo(x, pad);
+                    context.lineTo(x, height - pad);
+                }
             }
             context.stroke();
         } finally {
