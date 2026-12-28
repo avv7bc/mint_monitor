@@ -1266,18 +1266,22 @@ class MintMonitor extends Applet.Applet {
             const lineWidth = Math.max(1, Math.round(scale / 2));
             const snap = position => Math.floor(position) + (lineWidth % 2) / 2;
             const divisions = expanded || height >= 12 * scale ? 4 : 2;
-            const margin = expanded ? 0 : 1;
+            const left = lineWidth / 2;
+            const right = width - left;
+            const top = snap(pad);
+            const bottom = snap(height - pad);
             context.setSourceRGBA(gray, gray, gray, 0.17);
             context.setLineWidth(lineWidth);
-            for (let line = margin; line <= divisions - margin; line++) {
+            context.rectangle(left, top, right - left, bottom - top);
+            for (let line = 1; line < divisions; line++) {
                 const y = snap(pad + (height - 2 * pad) * line / divisions);
-                context.moveTo(0, y);
-                context.lineTo(width, y);
+                context.moveTo(left, y);
+                context.lineTo(right, y);
             }
             for (let line = 1; line < 4; line++) {
                 const x = snap(width * line / 4);
-                context.moveTo(x, pad);
-                context.lineTo(x, height - pad);
+                context.moveTo(x, top);
+                context.lineTo(x, bottom);
             }
             context.stroke();
         } finally {
