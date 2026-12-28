@@ -1263,28 +1263,21 @@ class MintMonitor extends Applet.Applet {
         try {
             const { red, green, blue } = area.get_theme_node().get_foreground_color();
             const gray = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255;
-            const lineWidth = expanded ? scale : Math.max(1, Math.round(scale / 2));
+            const lineWidth = Math.max(1, Math.round(scale / 2));
             const snap = position => Math.floor(position) + (lineWidth % 2) / 2;
             const divisions = expanded || height >= 12 * scale ? 4 : 2;
             const margin = expanded ? 0 : 1;
-            if (expanded)
-                context.setSourceRGBA(red / 255, green / 255, blue / 255, 0.13);
-            else
-                context.setSourceRGBA(gray, gray, gray, 0.17);
+            context.setSourceRGBA(gray, gray, gray, 0.17);
             context.setLineWidth(lineWidth);
             for (let line = margin; line <= divisions - margin; line++) {
-                let y = pad + (height - 2 * pad) * line / divisions;
-                if (!expanded)
-                    y = snap(y);
+                const y = snap(pad + (height - 2 * pad) * line / divisions);
                 context.moveTo(0, y);
                 context.lineTo(width, y);
             }
-            if (!expanded) {
-                for (let line = 1; line < 4; line++) {
-                    const x = snap(width * line / 4);
-                    context.moveTo(x, pad);
-                    context.lineTo(x, height - pad);
-                }
+            for (let line = 1; line < 4; line++) {
+                const x = snap(width * line / 4);
+                context.moveTo(x, pad);
+                context.lineTo(x, height - pad);
             }
             context.stroke();
         } finally {
